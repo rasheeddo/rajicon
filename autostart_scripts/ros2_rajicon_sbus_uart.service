@@ -1,0 +1,16 @@
+[Unit]
+Description=All of ROS running on the background
+Requires=network-online.target
+After=network-online.target
+After=multi-user.target
+
+
+[Service]
+Type=idle
+User=raspberry
+WorkingDirectory=/home/raspberry/dev_ws/src/rajicon/rajicon
+ExecStart=/bin/bash /home/raspberry/dev_ws/src/rajicon/autostart_scripts/start_sbus_uart.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
